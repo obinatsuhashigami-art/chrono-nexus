@@ -110,10 +110,14 @@ export default function Dashboard() {
       }
     };
 
+    const handleClickOutside = () => setShowEngines(false);
+
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('click', handleClickOutside);
     return () => {
       clearInterval(timer);
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('click', handleClickOutside);
     };
   }, []);
 
@@ -243,12 +247,15 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="glass-panel rounded-2xl p-2 relative flex items-center group focus-within:ring-2 ring-primary/50 transition-all"
+            className={`glass-panel rounded-2xl p-2 relative flex items-center group focus-within:ring-2 ring-primary/50 transition-all ${showEngines ? 'z-50' : 'z-20'}`}
           >
             <div className="relative">
               <button 
                 type="button"
-                onClick={() => setShowEngines(!showEngines)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowEngines(!showEngines);
+                }}
                 onMouseEnter={() => playSound('hover')}
                 className="flex items-center gap-2 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors font-mono text-sm"
               >
